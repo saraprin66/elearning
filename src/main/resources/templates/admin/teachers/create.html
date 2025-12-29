@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un enseignant</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h1 class="h3 mb-0">Créer un nouveau compte enseignant</h1>
+            </div>
+            <div class="card-body">
+                <a th:href="@{/admin/teachers}" class="btn btn-secondary mb-3">
+                    ← Retour à la liste
+                </a>
+                
+                <!-- Messages d'erreur flash -->
+                <div th:if="${error}" class="alert alert-danger">
+                    <span th:text="${error}"></span>
+                </div>
+                
+                <div th:if="${success}" class="alert alert-success">
+                    <span th:text="${success}"></span>
+                </div>
+                
+                <form th:action="@{/admin/teachers/create}" method="post" th:object="${teacherDTO}">
+                    <!-- Erreur globale du formulaire -->
+                    <div th:if="${#fields.hasErrors()}">
+                        <div class="alert alert-danger">
+                            <p>Veuillez corriger les erreurs ci-dessous :</p>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email *</label>
+                            <input type="email" class="form-control" 
+                                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''"
+                                   id="email" th:field="*{email}" required>
+                            <div th:if="${#fields.hasErrors('email')}" class="invalid-feedback">
+                                <span th:errors="*{email}"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="phoneNumber" class="form-label">Téléphone</label>
+                            <input type="tel" class="form-control" 
+                                   th:classappend="${#fields.hasErrors('phoneNumber')} ? 'is-invalid' : ''"
+                                   id="phoneNumber" th:field="*{phoneNumber}">
+                            <div th:if="${#fields.hasErrors('phoneNumber')}" class="invalid-feedback">
+                                <span th:errors="*{phoneNumber}"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="firstName" class="form-label">Prénom *</label>
+                            <input type="text" class="form-control" 
+                                   th:classappend="${#fields.hasErrors('firstName')} ? 'is-invalid' : ''"
+                                   id="firstName" th:field="*{firstName}" required>
+                            <div th:if="${#fields.hasErrors('firstName')}" class="invalid-feedback">
+                                <span th:errors="*{firstName}"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="lastName" class="form-label">Nom *</label>
+                            <input type="text" class="form-control" 
+                                   th:classappend="${#fields.hasErrors('lastName')} ? 'is-invalid' : ''"
+                                   id="lastName" th:field="*{lastName}" required>
+                            <div th:if="${#fields.hasErrors('lastName')}" class="invalid-feedback">
+                                <span th:errors="*{lastName}"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12 mb-3">
+                            <label for="specialization" class="form-label">Spécialisation</label>
+                            <input type="text" class="form-control" id="specialization" th:field="*{specialization}">
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="reset" class="btn btn-outline-secondary me-md-2">Réinitialiser</button>
+                        <button type="submit" class="btn btn-primary">
+                            Créer le compte enseignant
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="mt-4 p-3 bg-light rounded">
+                    <h6 class="mb-2">Information :</h6>
+                    <p class="mb-0 small text-muted">
+                        Un mot de passe temporaire sera généré automatiquement et envoyé par email à l'enseignant.
+                        Un code enseignant unique sera également attribué.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

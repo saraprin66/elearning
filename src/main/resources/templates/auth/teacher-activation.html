@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activation de votre compte</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+        }
+        .activation-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 2rem;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .password-strength {
+            height: 5px;
+            background: #e9ecef;
+            border-radius: 3px;
+            margin-top: 5px;
+        }
+        .strength-weak { background: #dc3545; width: 25%; }
+        .strength-medium { background: #ffc107; width: 50%; }
+        .strength-strong { background: #28a745; width: 75%; }
+        .strength-very-strong { background: #20c997; width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="activation-card">
+            <div class="text-center mb-4">
+                <h2><i class="fas fa-user-shield me-2 text-primary"></i>Activation de votre compte</h2>
+                <p class="text-muted">Définissez votre mot de passe pour activer votre compte enseignant</p>
+            </div>
+            
+            <div th:if="${valid == false}" class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <span th:text="${error}"></span>
+                <div class="mt-2">
+                    <a th:href="@{/auth/login}" class="btn btn-sm btn-outline-danger">
+                        <i class="fas fa-sign-in-alt me-1"></i>Page de connexion
+                    </a>
+                </div>
+            </div>
+            
+            <div th:if="${valid == true}">
+                <div th:if="${error}" class="alert alert-danger alert-dismissible fade show">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <span th:text="${error}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                
+                <form th:action="@{/auth/activate-teacher}" method="post" id="activationForm">
+                    <input type="hidden" name="token" th:value="${token}">
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock me-1"></i>Nouveau mot de passe
+                        </label>
+                        <input type="password" class="form-control" id="password" 
+                               name="password" required minlength="6"
+                               placeholder="Minimum 6 caractères">
+                        <div class="form-text">
+                            <small>
+                                <i class="fas fa-info-circle me-1"></i>
+                                Utilisez des lettres, chiffres et caractères spéciaux
+                            </small>
+                        </div>
+                        <div class="password-strength" id="passwordStrength"></div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="confirmPassword" class="form-label">
+                            <i class="fas fa-lock me-1"></i>Confirmer le mot de passe
+                        </label>
+                        <input type="password" class="form-control" id="confirmPassword" 
+                               name="confirmPassword" required
+                               placeholder="Répétez le mot de passe">
+                        <div class="invalid-feedback" id="passwordMatchError">
+                            Les mots de passe ne correspondent pas
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-lightbulb me-2"></i>
+                        <small>
+                            Après activation, vous serez redirigé vers la page de connexion.
+                            Utilisez votre email et ce nouveau mot de passe pour vous connecter.
+                        </small>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                            <i class="fas fa-check-circle me-2"></i>Activer mon compte
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="text-center mt-4">
+                    <a th:href="@{/auth/login}" class="text-decoration-none">
+                        <i class="fas fa-arrow-left me-1"></i>Retour à la connexion
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Vérification de la force du mot de passe
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('passwordStrength');
+            
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+            if (password.match(/\d/)) strength++;
+            if (password.match(/[^a-zA-Z\d]/)) strength++;
+            
+            strengthBar.className = 'password-strength';
+            if (password.length === 0) {
+                strengthBar.style.width = '0%';
+            } else {
+                switch(strength) {
+                    case 1:
+                        strengthBar.classList.add('strength-weak');
+                        break;
+                    case 2:
+                        strengthBar.classList.add('strength-medium');
+                        break;
+                    case 3:
+                        strengthBar.classList.add('strength-strong');
+                        break;
+                    case 4:
+                        strengthBar.classList.add('strength-very-strong');
+                        break;
+                }
+            }
+        });
+        
+        // Vérification de la correspondance des mots de passe
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const errorDiv = document.getElementById('passwordMatchError');
+            
+            if (confirmPassword && password !== confirmPassword) {
+                this.classList.add('is-invalid');
+                errorDiv.style.display = 'block';
+            } else {
+                this.classList.remove('is-invalid');
+                errorDiv.style.display = 'none';
+            }
+        });
+        
+        // Validation du formulaire
+        document.getElementById('activationForm').addEventListener('submit', function(e) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (password.length < 6) {
+                e.preventDefault();
+                alert('Le mot de passe doit contenir au moins 6 caractères');
+                return false;
+            }
+            
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                alert('Les mots de passe ne correspondent pas');
+                return false;
+            }
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Activation en cours...';
+        });
+    </script>
+</body>
+</html>

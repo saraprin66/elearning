@@ -1,0 +1,303 @@
+:root {
+    --primary-cognac: #A35C34;
+    --burgundy: #6B2C2C;
+    --warm-gold: #D4A574;
+    --cream: #F5F1E8;
+    --charcoal: #2C2C2C;
+    --warm-gray: #8B7D6B;
+    --sage-green: #7A9D7E;
+    --light-cognac: #F5E9E0;
+}
+
+/* Général */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--cream) 0%, #f8f5f0 100%);
+    color: var(--charcoal);
+    min-height: 100vh;
+}
+
+/* Navigation */
+.archimedes-nav {
+    background: linear-gradient(135deg, var(--charcoal) 0%, #1a1a1a 100%);
+    padding: 1rem 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--warm-gold) !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-brand i {
+    font-size: 1.8rem;
+}
+
+.nav-link {
+    color: var(--cream) !important;
+    font-weight: 500;
+    margin: 0 0.5rem;
+    transition: all 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--warm-gold) !important;
+    transform: translateY(-2px);
+}
+
+/* Dropdown */
+.dropdown-menu {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+    background: var(--cream);
+}
+
+.dropdown-item {
+    color: var(--charcoal);
+    padding: 0.7rem 1.2rem;
+    transition: all 0.3s;
+}
+
+.dropdown-item:hover {
+    background: linear-gradient(135deg, var(--warm-gold) 0%, #c39660 100%);
+    color: var(--charcoal);
+}
+
+/* Alertes */
+.archimedes-alert {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+/* Footer */
+.archimedes-footer {
+    background: linear-gradient(135deg, var(--charcoal) 0%, #1a1a1a 100%);
+    color: var(--cream);
+    padding: 2rem 0;
+    margin-top: 4rem;
+}
+
+/* Badges */
+.archimedes-badge {
+    background: linear-gradient(135deg, var(--warm-gold) 0%, #c39660 100%);
+    color: var(--charcoal);
+    padding: 0.4rem 1rem;
+    font-weight: 600;
+    border-radius: 20px;
+}
+
+/* Boutons */
+.btn-archimedes-primary {
+    background: linear-gradient(135deg, var(--warm-gold) 0%, #c39660 100%);
+    border: none;
+    color: var(--charcoal);
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.btn-archimedes-primary:hover {
+    background: linear-gradient(135deg, #c39660 0%, var(--warm-gold) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+}
+
+.btn-archimedes-outline {
+    border: 2px solid var(--primary-cognac);
+    color: var(--primary-cognac);
+    font-weight: 600;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+
+.btn-archimedes-outline:hover {
+    background-color: var(--primary-cognac);
+    border-color: var(--primary-cognac);
+    color: white;
+}
+
+.btn-archimedes-success {
+    background: linear-gradient(135deg, var(--sage-green) 0%, #6a8d6e 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+.btn-archimedes-success:hover {
+    background: linear-gradient(135deg, #6a8d6e 0%, var(--sage-green) 100%);
+}
+
+/* Cartes */
+.archimedes-card {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.archimedes-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(163, 92, 52, 0.15);
+}
+
+.card-header-archimedes {
+    background: linear-gradient(135deg, var(--burgundy) 0%, #5a2424 100%);
+    color: var(--cream);
+    padding: 1.2rem 1.5rem;
+    border: none;
+}
+
+/* En-têtes de page */
+.page-header-archimedes {
+    background: linear-gradient(135deg, var(--primary-cognac) 0%, #8b4a2a 100%);
+    padding: 3rem 0;
+    margin-bottom: 3rem;
+    box-shadow: 0 4px 20px rgba(163, 92, 52, 0.2);
+}
+
+.page-header-archimedes h1 {
+    color: var(--cream);
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.page-header-archimedes i {
+    color: var(--warm-gold);
+}
+
+/* Badges spécifiques */
+.badge-cognac {
+    background: linear-gradient(135deg, var(--primary-cognac) 0%, #8b4a2a 100%) !important;
+    color: white;
+}
+
+.badge-gold {
+    background: linear-gradient(135deg, var(--warm-gold) 0%, #c39660 100%) !important;
+    color: var(--charcoal);
+}
+
+.badge-sage {
+    background: linear-gradient(135deg, var(--sage-green) 0%, #6a8d6e 100%) !important;
+    color: white;
+}
+
+/* Progression */
+.progress-archimedes {
+    background-color: var(--light-cognac);
+    border-radius: 10px;
+    height: 12px;
+}
+
+.progress-archimedes-bar {
+    background: linear-gradient(135deg, var(--sage-green) 0%, #6a8d6e 100%);
+    border-radius: 10px;
+}
+
+/* Section vide */
+.empty-state-archimedes {
+    background: white;
+    padding: 4rem 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.empty-state-archimedes i {
+    color: var(--warm-gray);
+    font-size: 4rem;
+}
+
+/* Stats cards */
+.stats-card-archimedes {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+}
+
+.stats-card-archimedes:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+}
+
+.stats-card-archimedes i {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Timeline */
+.timeline-archimedes {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline-archimedes::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--warm-gold), var(--primary-cognac));
+}
+
+.timeline-item-archimedes {
+    position: relative;
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+.timeline-item-archimedes::before {
+    content: '';
+    position: absolute;
+    left: -0.5rem;
+    top: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--primary-cognac);
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--warm-gold);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-header-archimedes {
+        padding: 2rem 0;
+    }
+    
+    .navbar-brand {
+        font-size: 1.3rem;
+    }
+    
+    .stats-card-archimedes {
+        margin-bottom: 1rem;
+    }
+}

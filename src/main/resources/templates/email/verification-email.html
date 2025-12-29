@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Vérification d'email - eLearning</title>
+</head>
+<body>
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; text-align: center;">
+            <h1>Bienvenue sur eLearning!</h1>
+        </div>
+        
+        <div style="padding: 30px;">
+            <p>Bonjour <strong th:text="${user.firstName}"></strong>,</p>
+            
+            <p>Merci de vous être inscrit sur notre plateforme eLearning.</p>
+            <p>Pour activer votre compte, veuillez vérifier votre adresse email en cliquant sur le bouton ci-dessous :</p>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <a th:href="${verificationUrl}" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block;">
+                    Vérifier mon email
+                </a>
+            </div>
+            
+            <p><strong>⚠️ Important :</strong> Ce lien expirera dans 24 heures.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!-- Fragment pour le template de base -->
+<div th:fragment="content">
+    <!-- En-tête -->
+    <div class="page-header-archimedes">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="display-5">
+                        <i class="bi bi-journal-bookmark"></i>
+                        Tous les cours
+                    </h1>
+                    <p class="lead mb-0 text-light">Explorez et suivez de nouveaux cours</p>
+                </div>
+                <div class="d-none d-md-block">
+                    <div class="input-group" style="width: 300px;">
+                        <span class="input-group-text bg-cream border-cognac">
+                            <i class="bi bi-search text-cognac"></i>
+                        </span>
+                        <input type="text" class="form-control border-cognac" 
+                               placeholder="Rechercher un cours..." id="searchInput">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenu principal -->
+    <div class="container">
+        <!-- Filtres -->
+        <div class="card archimedes-card mb-4">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label text-charcoal fw-semibold">Catégorie</label>
+                        <select class="form-select border-cognac" id="categoryFilter">
+                            <option value="">Toutes les catégories</option>
+                            <option th:each="category : ${categories}" 
+                                    th:value="${category}"
+                                    th:text="${category}">Catégorie</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label text-charcoal fw-semibold">Difficulté</label>
+                        <select class="form-select border-cognac" id="difficultyFilter">
+                            <option value="">Tous les niveaux</option>
+                            <option value="DEBUTANT">Débutant</option>
+                            <option value="INTERMEDIAIRE">Intermédiaire</option>
+                            <option value="AVANCE">Avancé</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label text-charcoal fw-semibold">Tri par</label>
+                        <select class="form-select border-cognac" id="sortFilter">
+                            <option value="newest">Plus récent</option>
+                            <option value="popular">Plus populaire</option>
+                            <option value="alphabetical">A-Z</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button class="btn btn-archimedes-primary w-100" onclick="applyFilters()">
+                            <i class="bi bi-funnel"></i> Appliquer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Liste des cours -->
+        <div class="row g-4" id="coursesContainer">
+            <div class="col-md-4" th:each="course : ${courses}" th:id="'course-' + ${course.id}">
+                <div class="archimedes-card h-100 fade-in-up">
+                    <div class="card-header-archimedes position-relative">
+                        <h5 class="mb-0" th:text="${course.title}">Titre du cours</h5>
+                        <span class="position-absolute top-0 end-0 m-2">
+                            <span class="badge" 
+                                  th:classappend="${course.difficulty == 'DEBUTANT'} ? 'badge-sage' : 
+                                                 ${course.difficulty == 'INTERMEDIAIRE'} ? 'badge-gold' : 
+                                                 'badge-cognac'"
+                                  th:text="${course.difficulty}">Niveau</span>
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text text-warm-gray" th:text="${course.description}">
+                            Description du cours...
+                        </p>
+                        
+                        <div class="mb-3">
+                            <span class="badge badge-cognac me-1" th:text="${course.category}">
+                                Catégorie
+                            </span>
+                            <span class="badge badge-sage me-1" th:text="${course.modules?.size()} + ' modules'">
+                                5 modules
+                            </span>
+                            <span class="badge bg-light text-charcoal border border-cognac">
+                                <i class="bi bi-person"></i>
+                                <span th:text="${course.teacher?.name}">Professeur</span>
+                            </span>
+                        </div>
+                        
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-calendar text-cognac me-2"></i>
+                            <small class="text-warm-gray" th:text="${#dates.format(course.createdAt, 'dd/MM/yyyy')}">
+                                15/03/2024
+                            </small>
+                        </div>
+                        
+                        <!-- Indicateur si déjà suivi -->
+                        <div th:if="${enrolledCourses?.contains(course.id)}" class="alert alert-sage p-2 mb-3">
+                            <i class="bi bi-check-circle text-sage-green"></i> 
+                            <span class="text-sage-green">Vous suivez déjà ce cours</span>
+                            <div class="progress progress-archimedes mt-2">
+                                <div class="progress-bar progress-archimedes-bar" 
+                                     th:style="'width: ' + ${courseProgress.get(course.id)} + '%;'"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-cream">
+                        <div class="d-grid gap-2">
+                            <a th:href="@{/student/courses/{id}(id=${course.id})}" 
+                               class="btn btn-archimedes-primary">
+                                <i class="bi bi-eye"></i> 
+                                <span th:if="${enrolledCourses?.contains(course.id)}">Continuer</span>
+                                <span th:unless="${enrolledCourses?.contains(course.id)}">Voir le cours</span>
+                            </a>
+                            <button th:if="${not enrolledCourses?.contains(course.id)}"
+                                    class="btn btn-archimedes-outline"
+                                    th:onclick="'enrollCourse(' + ${course.id} + ')'">
+                                <i class="bi bi-plus-circle"></i> S'inscrire
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message si aucun cours -->
+        <div class="empty-state-archimedes text-center" th:if="${#lists.isEmpty(courses)}" id="noCoursesMessage">
+            <i class="bi bi-journal-x"></i>
+            <h3 class="text-burgundy">Aucun cours disponible</h3>
+            <p class="text-warm-gray">Aucun cours ne correspond à vos critères de recherche.</p>
+            <button class="btn btn-archimedes-outline" onclick="resetFilters()">
+                <i class="bi bi-arrow-clockwise"></i> Réinitialiser
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<th:block th:fragment="scripts">
+    <script>
+        // Inscription à un cours
+        function enrollCourse(courseId) {
+            if (confirm('Voulez-vous vous inscrire à ce cours ?')) {
+                fetch('/student/courses/' + courseId + '/enroll', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        location.reload();
+                    } else {
+                        alert('Erreur lors de l\'inscription');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Erreur réseau');
+                });
+            }
+        }
+        
+        // Filtrage
+        function applyFilters() {
+            const category = document.getElementById('categoryFilter').value;
+            const difficulty = document.getElementById('difficultyFilter').value;
+            const search = document.getElementById('searchInput').value;
+            
+            let url = '/student/courses?';
+            if (category) url += 'category=' + encodeURIComponent(category) + '&';
+            if (difficulty) url += 'difficulty=' + encodeURIComponent(difficulty) + '&';
+            if (search) url += 'search=' + encodeURIComponent(search);
+            
+            window.location.href = url;
+        }
+        
+        function resetFilters() {
+            window.location.href = '/student/courses';
+        }
+        
+        // Initialiser les filtres depuis l'URL
+        function initFilters() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            if (urlParams.has('category')) {
+                document.getElementById('categoryFilter').value = urlParams.get('category');
+            }
+            if (urlParams.has('difficulty')) {
+                document.getElementById('difficultyFilter').value = urlParams.get('difficulty');
+            }
+            if (urlParams.has('search')) {
+                document.getElementById('searchInput').value = urlParams.get('search');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', initFilters);
+    </script>
+</th:block>
